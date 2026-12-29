@@ -5,6 +5,7 @@ import { getProductDetailContent } from "@/lib/shop-product-detail";
 import type { ShopCheckoutCopy } from "@/lib/shop-checkout-copy";
 import { ShopImageSwipe } from "@/components/shop-image-swipe";
 import { ShopQuantityStepper } from "@/components/shop-quantity-stepper";
+import { MotionPrice } from "@/components/motion-price";
 
 type Product = {
   id: string;
@@ -147,7 +148,10 @@ export function ShopProductDetailPanel({
               <h2 id="shop-pdp-title" className="text-xl font-semibold text-neutral-900 sm:text-2xl">
                 {title}
               </h2>
-              <p className="mt-2 text-lg font-medium text-neutral-900">{priceLabel}</p>
+              <p className="mt-2 text-lg font-medium text-neutral-900">
+                <MotionPrice cents={product.priceCents} currency={product.currency} />
+              </p>
+              <span className="sr-only">{priceLabel}</span>
               <p className="mt-1 text-xs text-neutral-500">{t.shopRetailAvailability}</p>
 
               {detail.story?.length ? (

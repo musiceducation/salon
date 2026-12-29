@@ -3,8 +3,10 @@ import dynamic from "next/dynamic";
 import { notFound } from "next/navigation";
 import { HeroSalon } from "@/components/hero-salon";
 import { SalonPageShell } from "@/components/salon-page-shell";
+import { ServicesGrid } from "@/components/services-grid";
 import { ShopPromoBanner } from "@/components/shop-promo-banner";
 import { ShopQuietTeeCard } from "@/components/shop-quiet-tee-card";
+import { StorySection } from "@/components/story-section";
 import { PriceListSection } from "@/components/price-list-section";
 import { getMessages, isSupportedLocale, supportedLocales } from "@/lib/i18n";
 import { localeAbsoluteUrl, localeHref } from "@/lib/locale-path";
@@ -127,35 +129,18 @@ export default async function LocaleHomePage({ params }: HomePageProps) {
           shopHref={productsPath}
         />
 
-        <section id="story" className="border-b border-zinc-200/80 bg-white">
-          <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
-            <h2 className="heading-section text-zinc-900">{t.storyTitle}</h2>
-            <div className="mt-6 max-w-measure space-y-5 text-base leading-cjk text-zinc-600">
-              {t.storyBody.split("\n\n").map((paragraph) => (
-                <p key={paragraph.slice(0, 12)}>{paragraph}</p>
-              ))}
-            </div>
-          </div>
-        </section>
+        <StorySection title={t.storyTitle} body={t.storyBody} />
 
         <section id="services" className="border-b border-zinc-200/80">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
             <h2 className="heading-section text-zinc-900">{t.servicesSectionTitle}</h2>
-            <div className="mt-12 grid gap-6 md:grid-cols-3">
-              {[
+            <ServicesGrid
+              items={[
                 { title: t.serviceCutTitle, body: t.serviceCutBody },
                 { title: t.serviceTechTitle, body: t.serviceTechBody },
                 { title: t.serviceCareTitle, body: t.serviceCareBody },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="group border border-zinc-200/90 bg-white p-8 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-amber-200/80 hover:shadow-md"
-                >
-                  <h3 className="heading-card text-zinc-900">{item.title}</h3>
-                  <p className="mt-4 text-sm leading-cjk text-zinc-600">{item.body}</p>
-                </div>
-              ))}
-            </div>
+              ]}
+            />
           </div>
         </section>
 

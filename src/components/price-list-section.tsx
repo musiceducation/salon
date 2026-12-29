@@ -1,6 +1,7 @@
 import { Fragment, type ReactNode } from "react";
 import type { Locale } from "@/lib/i18n";
 import { getPriceListData } from "@/data/price-list";
+import { PriceListAmount } from "@/components/motion-price";
 import type {
   PriceCompareSection,
   PriceDyeCutSection,
@@ -58,10 +59,10 @@ function CompareTableBlock({ s }: { s: PriceCompareSection }) {
               <tr key={row.service} className="border-b border-zinc-100 last:border-0">
                 <td className="px-2.5 py-2 align-top text-zinc-800 sm:px-3 sm:py-2.5">{row.service}</td>
                 <td className="px-2.5 py-2 align-top text-right tabular-nums font-medium text-amber-900 sm:px-3 sm:py-2.5">
-                  {row.member}
+                  <PriceListAmount label={row.member} />
                 </td>
                 <td className="px-2.5 py-2 align-top text-right tabular-nums text-zinc-700 sm:px-3 sm:py-2.5">
-                  {row.guest}
+                  <PriceListAmount label={row.guest} />
                 </td>
               </tr>
             ))}
@@ -85,7 +86,9 @@ function MembershipBlock({ s }: { s: PriceMembershipSection }) {
               {g.rows.map((row) => (
                 <li key={`${g.heading}-${row.label}`} className="flex justify-between gap-3 leading-cjk-tight">
                   <span>{row.label}</span>
-                  <span className="shrink-0 tabular-nums font-medium text-amber-900">{row.price}</span>
+                  <span className="shrink-0 tabular-nums font-medium text-amber-900">
+                    <PriceListAmount label={row.price} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -129,7 +132,9 @@ function NanoBlock({ s }: { s: PriceNanoSection }) {
                   className="flex justify-between gap-2 border-b border-zinc-100 py-1.5 last:border-0"
                 >
                   <span className="text-zinc-800">{r.label}</span>
-                  <span className="shrink-0 tabular-nums font-medium text-amber-900">{r.value}</span>
+                  <span className="shrink-0 tabular-nums font-medium text-amber-900">
+                    <PriceListAmount label={r.value} />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -143,7 +148,9 @@ function NanoBlock({ s }: { s: PriceNanoSection }) {
             className="min-w-[9rem] flex-1 rounded-lg border border-zinc-200/90 bg-zinc-50 px-3 py-2"
           >
             <p className="text-xs leading-cjk-tight text-zinc-600">{c.label}</p>
-            <p className="mt-0.5 text-base font-semibold tabular-nums text-zinc-900">{c.value}</p>
+            <p className="mt-0.5 text-base font-semibold tabular-nums text-zinc-900">
+              <PriceListAmount label={c.value} />
+            </p>
           </div>
         ))}
       </div>
@@ -190,10 +197,10 @@ function DyeCutBlock({ s }: { s: PriceDyeCutSection }) {
                   >
                     <td className="px-2.5 py-2 align-top text-zinc-800 sm:px-3 sm:py-2">{row.label}</td>
                     <td className="px-2.5 py-2 align-top text-right tabular-nums font-medium text-amber-900 sm:px-3 sm:py-2">
-                      {row.member}
+                      <PriceListAmount label={row.member} />
                     </td>
                     <td className="px-2.5 py-2 align-top text-right tabular-nums text-zinc-700 sm:px-3 sm:py-2">
-                      {row.guest}
+                      <PriceListAmount label={row.guest} />
                     </td>
                   </tr>
                 ))}
@@ -223,7 +230,7 @@ function EventsBlock({ s }: { s: PriceEventsSection }) {
               <tr key={row.name} className="border-b border-zinc-100 last:border-0">
                 <td className="max-w-[70%] py-2 pr-4 align-top text-zinc-900 sm:px-3 sm:py-2.5">{row.name}</td>
                 <td className="whitespace-nowrap py-2 align-top text-right tabular-nums font-medium text-amber-900 sm:px-3 sm:py-2.5">
-                  {row.price}
+                  <PriceListAmount label={row.price} />
                 </td>
               </tr>
             ))}

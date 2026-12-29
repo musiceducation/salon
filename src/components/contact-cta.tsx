@@ -1,7 +1,10 @@
 "use client";
 
+import { motion } from "motion/react";
 import { useState } from "react";
 import { copyTextToClipboard } from "@/lib/contact-wechat";
+import { salonEaseOut } from "@/lib/salon-easing";
+import { SalonGlass } from "@/components/salon-glass";
 
 const iconWechat = (
   <svg className="h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
@@ -22,7 +25,7 @@ const iconPhone = (
 );
 
 const cardClass =
-  "flex w-full flex-col items-start gap-2 rounded-xl border border-white/15 bg-white/5 px-4 py-4 text-left transition hover:border-white/30 hover:bg-white/10";
+  "flex h-full w-full flex-col items-start gap-2 rounded-xl px-4 py-4 text-left";
 
 type Props = {
   hoursLabel: string;
@@ -72,34 +75,49 @@ export function ContactCta(p: Props) {
         </ul>
       </div>
       <div className="grid gap-3 sm:grid-cols-3">
-        <button
-          type="button"
-          className={`${cardClass} cursor-pointer`}
-          onClick={() => void copyWechat()}
-          aria-label={`${p.wechatLabel} ${p.wechatId}`}
-        >
-          <span className="flex items-center gap-2 text-emerald-300">{iconWechat}</span>
-          <span className="label-eyebrow text-zinc-400">{p.wechatLabel}</span>
-          <span className="font-medium text-white">{p.wechatId}</span>
-          <span className="text-xs text-zinc-400">{copied ? p.wechatCopied : p.wechatHint}</span>
-        </button>
-        {p.instagramUrl ? (
-          <a
-            className={cardClass}
-            href={p.instagramUrl}
-            target="_blank"
-            rel="noreferrer"
+        <SalonGlass cornerRadius={12} className="w-full" fullWidth>
+          <motion.button
+            type="button"
+            className={`${cardClass} cursor-pointer`}
+            onClick={() => void copyWechat()}
+            aria-label={`${p.wechatLabel} ${p.wechatId}`}
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.25, ease: salonEaseOut }}
           >
-            <span className="flex items-center gap-2 text-zinc-200">{iconInstagram}</span>
-            <span className="label-eyebrow text-zinc-400">{p.instagramLabel}</span>
-            <span className="font-medium text-white">{instagramHandle ?? "Instagram"}</span>
-          </a>
+            <span className="flex items-center gap-2 text-emerald-300">{iconWechat}</span>
+            <span className="label-eyebrow text-zinc-400">{p.wechatLabel}</span>
+            <span className="font-medium text-white">{p.wechatId}</span>
+            <span className="text-xs text-zinc-400">{copied ? p.wechatCopied : p.wechatHint}</span>
+          </motion.button>
+        </SalonGlass>
+        {p.instagramUrl ? (
+          <SalonGlass cornerRadius={12} className="w-full" fullWidth>
+            <motion.a
+              className={cardClass}
+              href={p.instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              whileHover={{ y: -2 }}
+              transition={{ duration: 0.25, ease: salonEaseOut }}
+            >
+              <span className="flex items-center gap-2 text-zinc-200">{iconInstagram}</span>
+              <span className="label-eyebrow text-zinc-400">{p.instagramLabel}</span>
+              <span className="font-medium text-white">{instagramHandle ?? "Instagram"}</span>
+            </motion.a>
+          </SalonGlass>
         ) : null}
-        <a className={cardClass} href={p.phoneTelHref}>
-          <span className="flex items-center gap-2 text-zinc-200">{iconPhone}</span>
-          <span className="label-eyebrow text-zinc-400">{p.phoneLabel}</span>
-          <span className="font-medium text-white">{p.phoneDisplay}</span>
-        </a>
+        <SalonGlass cornerRadius={12} className="w-full" fullWidth>
+          <motion.a
+            className={cardClass}
+            href={p.phoneTelHref}
+            whileHover={{ y: -2 }}
+            transition={{ duration: 0.25, ease: salonEaseOut }}
+          >
+            <span className="flex items-center gap-2 text-zinc-200">{iconPhone}</span>
+            <span className="label-eyebrow text-zinc-400">{p.phoneLabel}</span>
+            <span className="font-medium text-white">{p.phoneDisplay}</span>
+          </motion.a>
+        </SalonGlass>
       </div>
     </div>
   );

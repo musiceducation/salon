@@ -16,6 +16,8 @@ export type ShopCheckoutCopy = Pick<
   | "shopSortDefault"
   | "shopSortPriceAsc"
   | "shopSortPriceDesc"
+  | "shopDragHint"
+  | "shopDragHandle"
   | "shopAddToCart"
   | "shopViewDetails"
   | "shopClose"
@@ -102,6 +104,8 @@ export function pickShopCheckoutCopy(t: Messages): ShopCheckoutCopy {
     shopSortDefault: t.shopSortDefault,
     shopSortPriceAsc: t.shopSortPriceAsc,
     shopSortPriceDesc: t.shopSortPriceDesc,
+    shopDragHint: t.shopDragHint,
+    shopDragHandle: t.shopDragHandle,
     shopAddToCart: t.shopAddToCart,
     shopViewDetails: t.shopViewDetails,
     shopClose: t.shopClose,

@@ -1,5 +1,10 @@
+"use client";
+
 import Image from "next/image";
+import { Button } from "@animate-ui/react/primitives/buttons/button";
 import { publicAssetPath } from "@/lib/public-asset-path";
+import { BlurText } from "@/components/react-bits/blur-text";
+import { SalonGlass } from "@/components/salon-glass";
 
 type Props = {
   brandTitle: string;
@@ -40,35 +45,44 @@ export function HeroSalon(p: Props) {
         />
       </div>
       <div className="mx-auto flex min-h-[min(72vh,720px)] max-w-6xl flex-col justify-center gap-6 px-4 py-20 sm:px-6 sm:py-24">
-        <h1 className="heading-hero max-w-3xl text-white">{p.brandTitle}</h1>
+        <BlurText as="h1" text={p.brandTitle} className="heading-hero max-w-3xl text-white" />
         <p className="max-w-measure text-base leading-cjk text-zinc-200 sm:text-lg">
           {p.brandSubtitle}
         </p>
         <div className="flex max-w-3xl flex-wrap gap-2.5 sm:gap-3">
           {[p.kw1, p.kw2, p.kw3].map((k, i) => (
-            <span
-              key={`${k}-${i}`}
-              className={`rounded-full border border-white/30 bg-gradient-to-r from-black/50 via-black/40 to-black/50 px-3.5 py-1.5 text-[0.8125rem] font-medium text-white shadow-sm backdrop-blur-md sm:px-4 sm:py-2 sm:text-sm ${
-                i === 2 ? "border-white/40 bg-gradient-to-r from-white/5 via-white/10 to-white/5" : ""
-              }`}
-            >
-              {k}
-            </span>
+            <SalonGlass key={`${k}-${i}`} cornerRadius={999} padding="0">
+              <span
+                className={`inline-flex whitespace-nowrap rounded-full border border-white/30 bg-gradient-to-r from-black/50 via-black/40 to-black/50 px-3.5 py-1.5 text-[0.8125rem] font-medium text-white shadow-sm backdrop-blur-md sm:px-4 sm:py-2 sm:text-sm ${
+                  i === 2 ? "border-white/40 bg-gradient-to-r from-white/5 via-white/10 to-white/5" : ""
+                }`}
+              >
+                {k}
+              </span>
+            </SalonGlass>
           ))}
         </div>
         <div className="mt-2 flex flex-wrap gap-3">
-          <a
-            href="#contact"
-            className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100"
-          >
-            {p.contactCta}
-          </a>
-          <a
-            href={p.shopHref}
-            className="inline-flex items-center justify-center rounded-full border border-white/30 bg-transparent px-5 py-2.5 text-sm font-medium text-white transition hover:border-white/50 hover:bg-white/10"
-          >
-            {p.shopNow}
-          </a>
+          <SalonGlass cornerRadius={999}>
+            <Button asChild>
+              <a
+                href="#contact"
+                className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white px-5 py-2.5 text-sm font-medium text-zinc-900 transition hover:bg-zinc-100"
+              >
+                {p.contactCta}
+              </a>
+            </Button>
+          </SalonGlass>
+          <SalonGlass cornerRadius={999}>
+            <Button asChild>
+              <a
+                href={p.shopHref}
+                className="inline-flex items-center justify-center rounded-full border border-white/30 bg-transparent px-5 py-2.5 text-sm font-medium text-white transition hover:border-white/50 hover:bg-white/10"
+              >
+                {p.shopNow}
+              </a>
+            </Button>
+          </SalonGlass>
         </div>
       </div>
     </section>
