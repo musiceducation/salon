@@ -1,5 +1,8 @@
 "use client";
 
+import { Button } from "@animate-ui/react/primitives/buttons/button";
+import { MotionPrice } from "@/components/motion-price";
+
 type ShopQuantityStepperProps = {
   value: number;
   min?: number;
@@ -25,7 +28,7 @@ export function ShopQuantityStepper({
 
   return (
     <div className="inline-flex items-center rounded-lg border border-neutral-300 bg-white">
-      <button
+      <Button
         type="button"
         aria-label={decreaseLabel}
         disabled={value <= min}
@@ -33,15 +36,15 @@ export function ShopQuantityStepper({
         className="flex h-11 w-11 shrink-0 items-center justify-center text-lg text-neutral-700 transition hover:bg-neutral-50 disabled:opacity-40"
       >
         −
-      </button>
+      </Button>
       <span
         className="min-w-[2.5rem] border-x border-neutral-300 px-2 text-center text-sm font-medium tabular-nums text-neutral-900"
         aria-live="polite"
         aria-label={`${quantityLabel}: ${value}`}
       >
-        {value}
+        <MotionPrice value={value} />
       </span>
-      <button
+      <Button
         type="button"
         aria-label={increaseLabel}
         disabled={value >= max}
@@ -49,7 +52,7 @@ export function ShopQuantityStepper({
         className="flex h-11 w-11 shrink-0 items-center justify-center text-lg text-neutral-700 transition hover:bg-neutral-50 disabled:opacity-40"
       >
         +
-      </button>
+      </Button>
     </div>
   );
 }

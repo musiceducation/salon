@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
-import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import { FormEvent, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { ShopCheckoutCopy } from "@/lib/shop-checkout-copy";
 import { publicAssetPath } from "@/lib/public-asset-path";
 import {
@@ -29,6 +29,9 @@ import { isTonsoMemorialTee, normalizeTonsoTeeSize, TONSO_TEE_SLUG } from "@/lib
 import { localeHref } from "@/lib/locale-path";
 import { ShopImageSwipe } from "@/components/shop-image-swipe";
 import { fallbackSheetOrderId, queueSpreadsheetSync } from "@/lib/spreadsheet-sync";
+import { MotionPrice } from "@/components/motion-price";
+import { ShopSortableGrid } from "@/components/shop-sortable-grid";
+import { Button } from "@animate-ui/react/primitives/buttons/button";
 
 const ShopCartDrawer = dynamic(() =>
   import("@/components/shop-cart-drawer").then((m) => m.ShopCartDrawer),
@@ -292,6 +295,7 @@ function ShopProductCard({
   addHref,
   t,
   locale,
+  dragHandle,
 }: {
   product: Product;
   layout: "grid" | "list";
@@ -303,6 +307,7 @@ function ShopProductCard({
   addHref?: string;
   t: ShopCheckoutCopy;
   locale: string;
+  dragHandle?: ReactNode;
 }) {
   const title = formatProductTitle(product, locale);
   function activateDetail() {
@@ -324,10 +329,11 @@ function ShopProductCard({
   if (layout === "list") {
     return (
       <article
-        className={`group flex h-full gap-4 rounded-xl border bg-white p-4 text-left shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md ${
+        className={`group relative flex h-full gap-4 rounded-xl border bg-white p-4 text-left shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md ${
           isSelected ? "border-zinc-900 ring-2 ring-zinc-900/20" : "border-neutral-200 hover:border-neutral-300"
         }`}
       >
+        {dragHandle}
         <div className="w-28 shrink-0 sm:w-32">
           {slides.length ? (
             <ShopImageSwipe
@@ -350,7 +356,9 @@ function ShopProductCard({
           {detailHref ? (
             <Link href={detailHref} className="text-left">
               <h3 className="text-sm font-medium text-neutral-900">{title}</h3>
-              <p className="mt-1 text-sm text-neutral-800">{priceDisplay(product.priceCents, product.currency)}</p>
+              <p className="mt-1 text-sm text-neutral-800">
+                <MotionPrice cents={product.priceCents} currency={product.currency} />
+              </p>
               <span className="mt-2 inline-block text-xs font-medium text-neutral-500 underline underline-offset-2">
                 {t.shopViewDetails}
               </span>
@@ -358,27 +366,31 @@ function ShopProductCard({
           ) : (
             <button type="button" onClick={onViewDetail} className="text-left">
               <h3 className="text-sm font-medium text-neutral-900">{title}</h3>
-              <p className="mt-1 text-sm text-neutral-800">{priceDisplay(product.priceCents, product.currency)}</p>
+              <p className="mt-1 text-sm text-neutral-800">
+                <MotionPrice cents={product.priceCents} currency={product.currency} />
+              </p>
               <span className="mt-2 inline-block text-xs font-medium text-neutral-500 underline underline-offset-2">
                 {t.shopViewDetails}
               </span>
             </button>
           )}
           {addHref ? (
-            <Link
-              href={addHref}
-              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.98] motion-reduce:active:scale-100"
-            >
-              {t.shopAddToCart}
-            </Link>
+            <Button asChild>
+              <Link
+                href={addHref}
+                className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800"
+              >
+                {t.shopAddToCart}
+              </Link>
+            </Button>
           ) : (
-            <button
+            <Button
               type="button"
               onClick={onAdd}
-              className="mt-3 min-h-11 w-full rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.98] motion-reduce:active:scale-100"
+              className="mt-3 min-h-11 w-full rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800"
             >
               {t.shopAddToCart}
-            </button>
+            </Button>
           )}
         </div>
       </article>
@@ -387,12 +399,13 @@ function ShopProductCard({
 
   return (
     <article
-      className={`group flex h-full flex-col overflow-hidden rounded-xl border bg-white text-center shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-xl border bg-white text-center shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg ${
         isSelected
           ? "border-zinc-900 shadow-md ring-2 ring-zinc-900/20"
           : "border-neutral-100 hover:border-neutral-200"
       }`}
     >
+      {dragHandle}
       {slides.length ? (
         <ShopImageSwipe
           slides={slides}
@@ -416,7 +429,9 @@ function ShopProductCard({
           aria-label={`${title}, ${t.shopViewDetails}`}
         >
           <h3 className="line-clamp-2 text-sm font-medium leading-snug text-neutral-900">{title}</h3>
-          <p className="mt-1 text-sm text-neutral-800">{priceDisplay(product.priceCents, product.currency)}</p>
+          <p className="mt-1 text-sm text-neutral-800">
+            <MotionPrice cents={product.priceCents} currency={product.currency} />
+          </p>
           <span className="mt-1.5 inline-block text-xs font-medium text-neutral-500 underline underline-offset-2">
             {t.shopViewDetails}
           </span>
@@ -430,7 +445,9 @@ function ShopProductCard({
           aria-label={`${title}, ${t.shopViewDetails}`}
         >
           <h3 className="line-clamp-2 text-sm font-medium leading-snug text-neutral-900">{title}</h3>
-          <p className="mt-1 text-sm text-neutral-800">{priceDisplay(product.priceCents, product.currency)}</p>
+          <p className="mt-1 text-sm text-neutral-800">
+            <MotionPrice cents={product.priceCents} currency={product.currency} />
+          </p>
           <span className="mt-1.5 inline-block text-xs font-medium text-neutral-500 underline underline-offset-2">
             {t.shopViewDetails}
           </span>
@@ -438,20 +455,22 @@ function ShopProductCard({
       )}
       <div className="mt-auto px-3 pb-3 pt-2">
         {addHref ? (
-          <Link
-            href={addHref}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.99] motion-reduce:active:scale-100"
-          >
-            {t.shopAddToCart}
-          </Link>
+          <Button asChild>
+            <Link
+              href={addHref}
+              className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800"
+            >
+              {t.shopAddToCart}
+            </Link>
+          </Button>
         ) : (
-          <button
+          <Button
             type="button"
             onClick={onAdd}
-            className="min-h-11 w-full rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.99] motion-reduce:active:scale-100"
+            className="min-h-11 w-full rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800"
           >
             {t.shopAddToCart}
-          </button>
+          </Button>
         )}
       </div>
     </article>
@@ -525,6 +544,7 @@ export function ShopCheckout({
   const t = copy;
   const isStaticSite = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
   const [products, setProducts] = useState<Product[]>(initialProducts);
+  const orderHydratedRef = useRef(false);
   const [selectedProductId, setSelectedProductId] = useState(initialProducts[0]?.id ?? "");
   const [sort, setSort] = useState<SortKey>("default");
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(() => defaultCheckoutPaymentMethod());
@@ -751,6 +771,33 @@ export function ShopCheckout({
   }, [localPaymentData?.orderId]);
 
   useEffect(() => {
+    if (orderHydratedRef.current) {
+      return;
+    }
+    orderHydratedRef.current = true;
+    try {
+      const raw = window.localStorage.getItem("salon-shop-order");
+      if (!raw) {
+        return;
+      }
+      const ids = JSON.parse(raw) as string[];
+      if (!Array.isArray(ids) || ids.length === 0) {
+        return;
+      }
+      // Restore the visitor's last drag order after mount so SSR markup stays stable.
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage is unavailable during SSR
+      setProducts((current) => {
+        const byId = new Map(current.map((item) => [item.id, item]));
+        const ordered = ids.map((id) => byId.get(id)).filter((item): item is Product => Boolean(item));
+        const leftover = current.filter((item) => !ids.includes(item.id));
+        return [...ordered, ...leftover];
+      });
+    } catch {
+      /* ignore broken saved order */
+    }
+  }, []);
+
+  useEffect(() => {
     if (initialProducts.length > 0) {
       return;
     }
@@ -759,8 +806,21 @@ export function ShopCheckout({
         const response = await fetch("/api/shop/products");
         const data = (await parseJsonResponse(response)) as { products?: Product[]; message?: string };
         if (data.products) {
-          setProducts(data.products);
-          setSelectedProductId(data.products[0]?.id ?? "");
+          let next = data.products;
+          try {
+            const raw = window.localStorage.getItem("salon-shop-order");
+            const ids = raw ? (JSON.parse(raw) as string[]) : [];
+            if (Array.isArray(ids) && ids.length > 0) {
+              const byId = new Map(next.map((item) => [item.id, item]));
+              const ordered = ids.map((id) => byId.get(id)).filter((item): item is Product => Boolean(item));
+              const leftover = next.filter((item) => !ids.includes(item.id));
+              next = [...ordered, ...leftover];
+            }
+          } catch {
+            /* ignore broken saved order */
+          }
+          setProducts(next);
+          setSelectedProductId(next[0]?.id ?? "");
           return;
         }
         setMessage(data.message ?? "Failed to load products.");
@@ -1128,6 +1188,9 @@ export function ShopCheckout({
               <p className="text-center text-sm text-neutral-700 sm:flex-1">
                 {t.shopProductCount.replace("{n}", String(n))}
               </p>
+              {sort === "default" && filterCats.length === 0 && !searchQuery.trim() ? (
+                <p className="text-center text-xs text-neutral-500 sm:hidden">{t.shopDragHint}</p>
+              ) : null}
 
               <div className="flex w-full flex-col gap-1 sm:w-auto sm:min-w-[200px]">
                 <label htmlFor="shop-sort" className="text-xs text-neutral-500">
@@ -1159,21 +1222,33 @@ export function ShopCheckout({
                 </button>
               </div>
             ) : (
-              <ul
-                className={
-                  viewMode === "list"
-                    ? "flex list-none flex-col gap-4"
-                    : viewMode === "grid-2"
-                      ? "grid list-none grid-cols-1 gap-4 sm:grid-cols-2"
-                      : "grid list-none grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3"
-                }
-              >
-                {filteredProducts.map((product) => {
-                  const teePage = isTonsoMemorialTee(product)
-                    ? localeHref(locale, `products/${TONSO_TEE_SLUG}`)
-                    : undefined;
-                  return (
-                    <li key={product.id} className="h-full">
+              <>
+                {sort === "default" && filterCats.length === 0 && !searchQuery.trim() ? (
+                  <p className="mb-3 hidden text-xs text-neutral-500 sm:block">{t.shopDragHint}</p>
+                ) : null}
+                <ShopSortableGrid
+                  items={filteredProducts}
+                  enabled={sort === "default" && filterCats.length === 0 && !searchQuery.trim()}
+                  dragLabel={t.shopDragHandle}
+                  className={
+                    viewMode === "list"
+                      ? "flex list-none flex-col gap-4"
+                      : viewMode === "grid-2"
+                        ? "grid list-none grid-cols-1 gap-4 sm:grid-cols-2"
+                        : "grid list-none grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3"
+                  }
+                  onReorder={(next) => {
+                    setProducts(next);
+                    window.localStorage.setItem(
+                      "salon-shop-order",
+                      JSON.stringify(next.map((item) => item.id)),
+                    );
+                  }}
+                  renderItem={(product, dragHandle) => {
+                    const teePage = isTonsoMemorialTee(product)
+                      ? localeHref(locale, `products/${TONSO_TEE_SLUG}`)
+                      : undefined;
+                    return (
                       <ShopProductCard
                         product={product}
                         layout={viewMode === "list" ? "list" : "grid"}
@@ -1184,11 +1259,12 @@ export function ShopCheckout({
                         addHref={teePage ? `${teePage}#order` : undefined}
                         t={t}
                         locale={locale}
+                        dragHandle={dragHandle}
                       />
-                    </li>
-                  );
-                })}
-              </ul>
+                    );
+                  }}
+                />
+              </>
             )}
           </div>
         </div>
@@ -1210,7 +1286,7 @@ export function ShopCheckout({
             </p>
             <p>
               {t.shopAmountLabel}：
-              {priceDisplay(localPaymentData.amountCents, localPaymentData.currency)}
+              <MotionPrice cents={localPaymentData.amountCents} currency={localPaymentData.currency} />
             </p>
             {selectedSize ? (
               <p>
@@ -1335,7 +1411,7 @@ export function ShopCheckout({
                   <p>
                     {locale === "zh-HK" ? selectedProduct.nameZh : selectedProduct.nameEn}
                     {selectedSize ? ` · ${selectedSize}` : ""} × {quantity} →{" "}
-                    {priceDisplay(subtotalCents, selectedProduct.currency)}
+                    <MotionPrice cents={subtotalCents} currency={selectedProduct.currency} />
                   </p>
                   <button
                     type="button"
@@ -1502,23 +1578,22 @@ export function ShopCheckout({
         />
       ) : null}
 
-      {cartOpen || cartTouched ? (
-        <ShopCartDrawer
-          open={cartOpen}
-          product={selectedProduct}
-          quantity={quantity}
-          size={selectedSize}
-          locale={locale}
-          subtotalLabel={
-            selectedProduct ? priceDisplay(subtotalCents, selectedProduct.currency) : "—"
-          }
-          t={t}
-          isStaticSite={isStaticSite}
-          onClose={() => setCartOpen(false)}
-          onCheckout={proceedFromCart}
-          onQuantityChange={setQuantity}
-        />
-      ) : null}
+      <ShopCartDrawer
+        open={cartOpen}
+        product={selectedProduct}
+        quantity={quantity}
+        size={selectedSize}
+        locale={locale}
+        subtotalLabel={
+          selectedProduct ? priceDisplay(subtotalCents, selectedProduct.currency) : "—"
+        }
+        subtotalCents={selectedProduct ? subtotalCents : undefined}
+        t={t}
+        isStaticSite={isStaticSite}
+        onClose={() => setCartOpen(false)}
+        onCheckout={proceedFromCart}
+        onQuantityChange={setQuantity}
+      />
 
       {selectedProduct && cartTouched && !cartOpen && !detailProductId && !localPaymentData ? (
         <div className="fixed inset-x-0 bottom-0 z-40 border-t border-neutral-200 bg-white/95 px-4 py-3 shadow-[0_-8px_30px_rgba(0,0,0,0.08)] backdrop-blur-sm sm:hidden [padding-bottom:max(0.75rem,env(safe-area-inset-bottom,0px))]">
@@ -1529,7 +1604,7 @@ export function ShopCheckout({
                 {selectedSize ? ` · ${selectedSize}` : ""}
               </p>
               <p className="text-sm font-semibold text-neutral-900">
-                {priceDisplay(subtotalCents, selectedProduct.currency)}
+                <MotionPrice cents={subtotalCents} currency={selectedProduct.currency} />
               </p>
             </div>
             <button

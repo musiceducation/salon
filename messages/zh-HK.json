@@ -70,6 +70,8 @@
   "shopSortDefault": "預設排序",
   "shopSortPriceAsc": "價格：由低至高",
   "shopSortPriceDesc": "價格：由高至低",
+  "shopDragHint": "預設排序時可拖曳產品調整次序。",
+  "shopDragHandle": "拖曳以調整產品次序",
   "shopAddToCart": "加入購物車",
   "shopViewDetails": "查看詳情",
   "shopClose": "關閉",

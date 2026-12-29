@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { localeHref, pathWithoutLocale } from "@/lib/locale-path";
+import { MotionPrice } from "@/components/motion-price";
 import {
   readShopCart,
   requestFocusShopSearch,
@@ -115,7 +116,7 @@ export function SalonHeaderActions({
         {iconCart}
         {count > 0 ? (
           <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-[1rem] items-center justify-center rounded-full bg-zinc-900 px-0.5 text-[10px] font-semibold text-white">
-            {count}
+            <MotionPrice value={count} />
           </span>
         ) : null}
         <span className="sr-only">{cartLabel}</span>

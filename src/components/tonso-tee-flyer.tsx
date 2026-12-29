@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { formatMoney } from "@/lib/format-money";
 import { getMessages, type Locale } from "@/lib/i18n";
+import { MotionPrice } from "@/components/motion-price";
 import { localeHref } from "@/lib/locale-path";
 import { publicAssetPath } from "@/lib/public-asset-path";
 import {
@@ -27,8 +27,7 @@ type Props = {
 export function TonsoTeeFlyer({ locale, title, priceCents, story, care }: Props) {
   const t = getMessages(locale);
   const zh = locale === "zh-HK";
-  const priceLabel = formatMoney(priceCents, "mop");
-  const memberLabel = formatMoney(TONSO_TEE_MEMBER_PRICE_CENTS, "mop");
+  const memberCents = TONSO_TEE_MEMBER_PRICE_CENTS;
   const checkoutAction = `${localeHref(locale, "products")}#shop-checkout`;
   const shopHref = localeHref(locale, "products");
   const homeHref = localeHref(locale);
@@ -61,11 +60,13 @@ export function TonsoTeeFlyer({ locale, title, priceCents, story, care }: Props)
             <span className="inline-block h-3.5 w-3.5 border border-stone-500 bg-black" aria-hidden />
             {zh ? "顏色：啞黑（只此一色）" : "Colour: matte black only"}
           </p>
-          <p className="mt-6 text-4xl font-medium tracking-tight text-white">{priceLabel}</p>
+          <p className="mt-6 text-4xl font-medium tracking-tight text-white">
+            <MotionPrice cents={priceCents} currency="mop" />
+          </p>
           <p className="mt-2 max-w-md text-sm leading-cjk text-zinc-400">
-            {zh
-              ? `門市會員專享 ${memberLabel}。此為到店備註，並非第二個網上售價。`
-              : `In-store members ${memberLabel}. A note for the salon, not a second online price.`}
+            {zh ? "門市會員專享 " : "In-store members "}
+            <MotionPrice cents={memberCents} currency="mop" />
+            {zh ? "。此為到店備註，並非第二個網上售價。" : ". A note for the salon, not a second online price."}
           </p>
         </header>
 

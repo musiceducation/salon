@@ -70,6 +70,8 @@
   "shopSortDefault": "Default sorting",
   "shopSortPriceAsc": "Sort by price: low to high",
   "shopSortPriceDesc": "Sort by price: high to low",
+  "shopDragHint": "Drag products to rearrange the default order.",
+  "shopDragHandle": "Drag to reorder product",
   "shopAddToCart": "Add to cart",
   "shopViewDetails": "View details",
   "shopClose": "Close",

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { publicAssetPath } from "@/lib/public-asset-path";
+import { MotionPrice } from "@/components/motion-price";
 
 type Props = {
   eyebrow: string;
@@ -32,8 +33,15 @@ export function ShopQuietTeeCard(p: Props) {
           <p className="text-[11px] tracking-[0.32em] text-stone-400">{p.eyebrow}</p>
           <h2 className="mt-3 text-2xl font-medium tracking-tight text-stone-100">{p.title}</h2>
           <p className="mt-4 text-sm leading-cjk text-zinc-400">{p.body}</p>
-          <p className="mt-5 text-sm text-stone-200">{p.price}</p>
-          <p className="mt-1 text-xs text-zinc-500">{p.member}</p>
+          <p className="mt-5 text-sm text-stone-200">
+            <span className="sr-only">{p.price}</span>
+            <MotionPrice cents={29800} currency="mop" />
+          </p>
+          <p className="mt-1 text-xs text-zinc-500">
+            <span className="sr-only">{p.member}</span>
+            {p.member.replace(/MOP\s*268/, "").trim()}{" "}
+            <MotionPrice cents={26800} currency="mop" />
+          </p>
           <a
             href={p.ctaHref}
             className="mt-6 inline-flex items-center justify-center border border-stone-500/80 px-5 py-2.5 text-sm text-stone-100 transition hover:border-stone-300 hover:bg-zinc-900"

@@ -1,5 +1,8 @@
+"use client";
+
 import Image from "next/image";
 import { publicAssetPath } from "@/lib/public-asset-path";
+import { ShimmerButton } from "@/components/magicui/shimmer-button";
 
 type Props = {
   title: string;
@@ -33,12 +36,17 @@ export function ShopPromoBanner(p: Props) {
           <h2 className="label-eyebrow tracking-label-wide text-amber-200/90">{p.title}</h2>
           <p className="mt-2.5 text-base leading-cjk text-zinc-200 sm:text-lg">{p.body}</p>
         </div>
-        <a
-          href={p.ctaHref}
-          className="inline-flex w-full shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-900 transition hover:bg-amber-50 sm:w-auto sm:py-3.5"
+        <ShimmerButton
+          type="button"
+          background="#ffffff"
+          shimmerColor="#f59e0b"
+          className="w-full shrink-0 !text-zinc-900 sm:w-auto"
+          onClick={() => {
+            window.location.assign(p.ctaHref);
+          }}
         >
-          {p.cta}
-        </a>
+          <span className="relative z-10 text-sm font-semibold text-zinc-900">{p.cta}</span>
+        </ShimmerButton>
       </div>
     </div>
   );
