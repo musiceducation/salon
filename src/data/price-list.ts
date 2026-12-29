@@ -431,43 +431,43 @@ export function getPriceListData(locale: Locale): PriceListData {
         colPrice: L("價錢", "Price", locale),
         rows: [
           {
-            name: L("粵曲表演及宴會 — 化妝 + 頭", "Cantonese opera & banquet — makeup + hair", locale),
+            name: L("粵曲表演及宴會 · 化妝 + 頭", "Cantonese opera & banquet, makeup + hair", locale),
             price: "$600",
           },
           {
-            name: L("粵曲表演及宴會 — 化妝或頭（單項）", "Opera & banquet — makeup or hair", locale),
+            name: L("粵曲表演及宴會 · 化妝或頭（單項）", "Opera & banquet, makeup or hair", locale),
             price: "$350",
           },
           {
-            name: L("外出粵曲表演及宴會 — 化妝 + 頭", "On-location opera & banquet — makeup + hair", locale),
+            name: L("外出粵曲表演及宴會 · 化妝 + 頭", "On-location opera & banquet, makeup + hair", locale),
             price: "$650",
           },
           {
-            name: L("外出粵曲表演及宴會 — 化妝或頭", "On-location — makeup or hair", locale),
+            name: L("外出粵曲表演及宴會 · 化妝或頭", "On-location, makeup or hair", locale),
             price: "$350",
           },
           {
-            name: L("奶奶及外母宴會 — 化妝 + 頭", "Mother / MIL banquet — makeup + hair", locale),
+            name: L("奶奶及外母宴會 · 化妝 + 頭", "Mother / MIL banquet, makeup + hair", locale),
             price: "$1,000",
           },
           {
-            name: L("奶奶及外母宴會 — 化妝或頭", "Mother / MIL — makeup or hair", locale),
+            name: L("奶奶及外母宴會 · 化妝或頭", "Mother / MIL, makeup or hair", locale),
             price: "$500",
           },
           {
-            name: L("新娘 — 化妝 + 頭", "Bride — makeup + hair", locale),
+            name: L("新娘 · 化妝 + 頭", "Bride, makeup + hair", locale),
             price: "$1,800",
           },
           {
-            name: L("新娘 — 早 + 晚兩造", "Bride — morning & evening", locale),
+            name: L("新娘 · 早 + 晚兩造", "Bride, morning & evening", locale),
             price: "$3,000",
           },
           {
-            name: L("新娘 — 全日服務", "Bride — full day", locale),
+            name: L("新娘 · 全日服務", "Bride, full day", locale),
             price: "$6,200",
           },
           {
-            name: L("伴娘及其他 — 化妝 + 頭", "Bridesmaids & others — makeup + hair", locale),
+            name: L("伴娘及其他 · 化妝 + 頭", "Bridesmaids & others, makeup + hair", locale),
             price: "$650",
           },
         ],

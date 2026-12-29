@@ -324,7 +324,7 @@ function ShopProductCard({
   if (layout === "list") {
     return (
       <article
-        className={`group flex gap-4 rounded-xl border bg-white p-4 text-left shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md ${
+        className={`group flex h-full gap-4 rounded-xl border bg-white p-4 text-left shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-0.5 motion-safe:hover:shadow-md ${
           isSelected ? "border-zinc-900 ring-2 ring-zinc-900/20" : "border-neutral-200 hover:border-neutral-300"
         }`}
       >
@@ -367,7 +367,7 @@ function ShopProductCard({
           {addHref ? (
             <Link
               href={addHref}
-              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-4 text-xs font-medium uppercase tracking-wider text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.98] motion-reduce:active:scale-100"
+              className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.98] motion-reduce:active:scale-100"
             >
               {t.shopAddToCart}
             </Link>
@@ -375,7 +375,7 @@ function ShopProductCard({
             <button
               type="button"
               onClick={onAdd}
-              className="mt-3 min-h-11 w-full rounded-full bg-zinc-900 px-4 text-xs font-medium uppercase tracking-wider text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.98] motion-reduce:active:scale-100"
+              className="mt-3 min-h-11 w-full rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.98] motion-reduce:active:scale-100"
             >
               {t.shopAddToCart}
             </button>
@@ -387,7 +387,7 @@ function ShopProductCard({
 
   return (
     <article
-      className={`group flex flex-col rounded-xl border bg-white text-center shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg ${
+      className={`group flex h-full flex-col overflow-hidden rounded-xl border bg-white text-center shadow-sm transition-all duration-300 ease-out motion-safe:hover:-translate-y-1 motion-safe:hover:shadow-lg ${
         isSelected
           ? "border-zinc-900 shadow-md ring-2 ring-zinc-900/20"
           : "border-neutral-100 hover:border-neutral-200"
@@ -412,8 +412,8 @@ function ShopProductCard({
       {detailHref ? (
         <Link
           href={detailHref}
-          className="w-full px-3 pb-1 pt-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
-          aria-label={`${title} — ${t.shopViewDetails}`}
+          className="flex w-full flex-1 flex-col px-3 pb-1 pt-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
+          aria-label={`${title}, ${t.shopViewDetails}`}
         >
           <h3 className="line-clamp-2 text-sm font-medium leading-snug text-neutral-900">{title}</h3>
           <p className="mt-1 text-sm text-neutral-800">{priceDisplay(product.priceCents, product.currency)}</p>
@@ -425,9 +425,9 @@ function ShopProductCard({
         <button
           type="button"
           onClick={onViewDetail}
-          className="w-full px-3 pb-1 pt-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
+          className="flex w-full flex-1 flex-col px-3 pb-1 pt-3 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 focus-visible:ring-offset-2"
           aria-pressed={isSelected}
-          aria-label={`${title} — ${t.shopViewDetails}`}
+          aria-label={`${title}, ${t.shopViewDetails}`}
         >
           <h3 className="line-clamp-2 text-sm font-medium leading-snug text-neutral-900">{title}</h3>
           <p className="mt-1 text-sm text-neutral-800">{priceDisplay(product.priceCents, product.currency)}</p>
@@ -436,11 +436,11 @@ function ShopProductCard({
           </span>
         </button>
       )}
-      <div className="px-3 pb-3 pt-2">
+      <div className="mt-auto px-3 pb-3 pt-2">
         {addHref ? (
           <Link
             href={addHref}
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-4 text-xs font-medium uppercase tracking-wider text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.99] motion-reduce:active:scale-100"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.99] motion-reduce:active:scale-100"
           >
             {t.shopAddToCart}
           </Link>
@@ -448,7 +448,7 @@ function ShopProductCard({
           <button
             type="button"
             onClick={onAdd}
-            className="min-h-11 w-full rounded-full bg-zinc-900 px-4 text-xs font-medium uppercase tracking-wider text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.99] motion-reduce:active:scale-100"
+            className="min-h-11 w-full rounded-full bg-zinc-900 px-4 text-xs font-medium text-white transition-all duration-200 ease-out hover:bg-zinc-800 active:scale-[0.99] motion-reduce:active:scale-100"
           >
             {t.shopAddToCart}
           </button>
@@ -474,17 +474,13 @@ function FilterSidebar({
   const detailsClass =
     "border-b border-neutral-200 py-1 [&_summary::-webkit-details-marker]:hidden [&_summary::marker]:content-['']";
   const summaryClass =
-    "flex cursor-pointer list-none items-center justify-between gap-2 py-3 text-left text-xs font-semibold uppercase tracking-wide text-neutral-800 transition-colors duration-200 ease-out hover:text-neutral-950";
+    "flex cursor-pointer list-none items-center justify-between gap-2 py-3 text-left text-xs font-semibold tracking-wide text-neutral-800 transition-colors duration-200 ease-out hover:text-neutral-950";
 
   return (
     <div className="space-y-0">
       <details open className={detailsClass}>
         <summary className={summaryClass}>
-          <span>
-            <span className="text-neutral-500">{t.shopFilterProductTypeEn}</span>
-            <span className="mx-1 text-neutral-300">·</span>
-            <span>{t.shopFilterProductType}</span>
-          </span>
+          <span>{t.shopFilterProductType}</span>
           <span className="text-neutral-400" aria-hidden>
             ▾
           </span>
@@ -904,7 +900,7 @@ export function ShopCheckout({
         typeof data.message === "string" ? data.message : "Checkout is unavailable. Please try again.",
       );
     } catch {
-      setMessage("Network error — checkout did not complete. Please try again or contact the salon.");
+      setMessage("Network error. Checkout did not complete. Please try again or contact the salon.");
     } finally {
       setIsSubmitting(false);
     }
@@ -1151,13 +1147,6 @@ export function ShopCheckout({
               </div>
             </div>
 
-            <p className="mb-4 text-[10px] font-medium uppercase tracking-[0.2em] text-neutral-400">
-              {t.shopShowing
-                .replace("{from}", n ? "1" : "0")
-                .replace("{to}", String(n))
-                .replace("{total}", String(totalCatalog))}
-            </p>
-
             {n === 0 ? (
               <div className="rounded-xl border border-dashed border-neutral-300 bg-neutral-50/80 px-4 py-8 text-center">
                 <p className="text-sm text-neutral-600">{t.shopNoFilterMatch}</p>
@@ -1184,7 +1173,7 @@ export function ShopCheckout({
                     ? localeHref(locale, `products/${TONSO_TEE_SLUG}`)
                     : undefined;
                   return (
-                    <li key={product.id}>
+                    <li key={product.id} className="h-full">
                       <ShopProductCard
                         product={product}
                         layout={viewMode === "list" ? "list" : "grid"}
@@ -1206,14 +1195,14 @@ export function ShopCheckout({
       )}
 
       <div id="shop-checkout" className="scroll-mt-24 border-t border-neutral-200/90 bg-neutral-50/90 px-0 py-10 sm:py-12">
-        <h3 className="text-sm font-semibold uppercase tracking-[0.2em] text-neutral-500">
+        <h3 className="text-sm font-semibold text-neutral-700">
           {localPaymentData ? t.shopLocalPayFlowTitle : t.shopCheckoutTitle}
         </h3>
 
         {localPaymentData ? (
           <div
             id="shop-local-payment"
-            className="mt-6 scroll-mt-24 rounded-2xl border border-neutral-200 bg-white p-4 text-sm text-neutral-800 shadow-sm"
+            className="mt-6 scroll-mt-24 rounded-xl border border-neutral-200 bg-white p-4 text-sm text-neutral-800 shadow-sm"
           >
             <p className="text-base font-medium text-neutral-900">{t.shopPayNextSteps}</p>
             <p className="mt-4 font-medium text-neutral-900">
@@ -1339,7 +1328,7 @@ export function ShopCheckout({
           </div>
         ) : (
           <form className="mt-6 grid gap-4 md:grid-cols-2" onSubmit={onCheckout}>
-            <div className="md:col-span-2 rounded-2xl border border-neutral-200 bg-white p-4 text-sm text-neutral-800 shadow-sm">
+            <div className="md:col-span-2 rounded-xl border border-neutral-200 bg-white p-4 text-sm text-neutral-800 shadow-sm">
               <p className="font-medium text-neutral-900">{t.shopOrderSummaryLabel}</p>
               {hasCartItem && selectedProduct ? (
                 <div className="mt-1 flex flex-wrap items-baseline justify-between gap-2">

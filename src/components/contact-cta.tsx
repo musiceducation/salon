@@ -64,7 +64,7 @@ export function ContactCta(p: Props) {
   return (
     <div className="mt-8 grid gap-4 lg:grid-cols-[minmax(0,16rem)_1fr]">
       <div className="rounded-xl border border-white/15 bg-white/5 px-4 py-4">
-        <p className="label-eyebrow text-emerald-300/90">{p.hoursLabel}</p>
+        <p className="label-eyebrow text-zinc-400">{p.hoursLabel}</p>
         <ul className="mt-3 space-y-1.5 text-sm leading-cjk-tight text-zinc-200">
           {p.hoursDetail.split("\n").map((line, i) => (
             <li key={`${i}-${line}`}>{line}</li>

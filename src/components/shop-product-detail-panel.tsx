@@ -109,7 +109,7 @@ export function ShopProductDetailPanel({
         className="relative flex max-h-[92vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl bg-white shadow-2xl sm:max-h-[88vh] sm:rounded-2xl"
       >
         <div className="flex shrink-0 items-center justify-between border-b border-neutral-200 px-4 py-3 sm:px-6">
-          <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-neutral-400">
+          <p className="text-[10px] font-semibold tracking-[0.2em] text-neutral-400">
             {categoryLabel}
           </p>
           <button
@@ -140,7 +140,7 @@ export function ShopProductDetailPanel({
 
             <div className="flex flex-col px-4 py-3 sm:px-0 sm:py-0">
               {detail.salonPick ? (
-                <span className="mb-2 w-fit rounded-full bg-zinc-900 px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-white">
+                <span className="mb-2 w-fit rounded-full bg-zinc-900 px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-white">
                   {t.shopSalonPick}
                 </span>
               ) : null}

@@ -77,7 +77,7 @@ export function TonsoTeeFlyer({ locale, title, priceCents, story, care }: Props)
                 <div className="relative aspect-[3/4]">
                   <Image
                     src={publicAssetPath(photo.src)}
-                    alt={`${title} — ${label}`}
+                    alt={`${title}, ${label}`}
                     fill
                     sizes="(max-width: 1024px) 50vw, 280px"
                     className="object-contain object-center"
