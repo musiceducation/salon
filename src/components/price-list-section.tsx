@@ -25,7 +25,7 @@ const panel =
 const table = "w-full border-collapse text-left text-sm leading-cjk-tight text-zinc-900";
 
 /** Small tracked-out label used for the groupings inside a panel. */
-const microLabel = "text-xs font-semibold uppercase tracking-wider";
+const microLabel = "text-xs font-semibold tracking-wider";
 
 function SectionTitle({ children }: { children: ReactNode }) {
   return (
@@ -77,9 +77,9 @@ function MembershipBlock({ s }: { s: PriceMembershipSection }) {
     <div id={s.id} className={panel}>
       <SectionTitle>{s.title}</SectionTitle>
       {s.note ? <p className="mt-2 text-sm leading-cjk text-zinc-600">{s.note}</p> : null}
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3">
+      <div className="mt-4 grid items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3 lg:gap-3">
         {s.groups.map((g) => (
-          <div key={g.heading} className="rounded-lg border border-zinc-200/90 bg-zinc-50/80 px-3 py-3">
+          <div key={g.heading} className="flex h-full flex-col rounded-lg border border-zinc-200/90 bg-zinc-50/80 px-3 py-3">
             <p className={`${microLabel} text-amber-900/90`}>{g.heading}</p>
             <ul className="mt-2 space-y-1.5 text-sm text-zinc-800">
               {g.rows.map((row) => (
@@ -105,24 +105,22 @@ function MembershipBlock({ s }: { s: PriceMembershipSection }) {
 
 function NanoBlock({ s }: { s: PriceNanoSection }) {
   return (
-    <div id={s.id} className={`${panel} border-amber-200/70 bg-amber-50/20`}>
+    <div id={s.id} className={panel}>
       <SectionTitle>{s.title}</SectionTitle>
       <p className="mt-2 max-w-measure text-sm leading-cjk text-zinc-700">{s.lead}</p>
       <ul className="mt-4 grid gap-2 sm:grid-cols-2">
         {s.bullets.map((b, i) => (
           <li
             key={i}
-            className={`rounded-lg px-3 py-2 text-sm leading-cjk-tight ${
-              i % 2 === 0 ? "bg-rose-50 text-rose-950/90" : "bg-sky-50 text-sky-950/90"
-            }`}
+            className="rounded-lg bg-zinc-50 px-3 py-2 text-sm leading-cjk-tight text-zinc-700"
           >
             {b}
           </li>
         ))}
       </ul>
-      <div className="mt-5 grid gap-3 sm:grid-cols-2">
+      <div className="mt-5 grid items-stretch gap-3 sm:grid-cols-2">
         {s.priceBlocks.map((block) => (
-          <div key={block.subtitle} className="rounded-lg border border-zinc-200/90 bg-white p-3">
+          <div key={block.subtitle} className="flex h-full flex-col rounded-lg border border-zinc-200/90 bg-white p-3">
             <p className={`${microLabel} text-zinc-600`}>{block.subtitle}</p>
             <ul className="mt-2 space-y-1 text-sm leading-cjk-tight">
               {block.rows.map((r) => (
@@ -142,14 +140,14 @@ function NanoBlock({ s }: { s: PriceNanoSection }) {
         {s.courseCards.map((c) => (
           <div
             key={c.label}
-            className="min-w-[9rem] flex-1 rounded-lg border border-amber-200/90 bg-amber-50/80 px-3 py-2"
+            className="min-w-[9rem] flex-1 rounded-lg border border-zinc-200/90 bg-zinc-50 px-3 py-2"
           >
-            <p className="text-xs leading-cjk-tight text-amber-950/80">{c.label}</p>
+            <p className="text-xs leading-cjk-tight text-zinc-600">{c.label}</p>
             <p className="mt-0.5 text-base font-semibold tabular-nums text-zinc-900">{c.value}</p>
           </div>
         ))}
       </div>
-      <p className="mt-4 text-sm font-medium leading-cjk text-emerald-800">{s.promoLine}</p>
+      <p className="mt-4 text-sm font-medium leading-cjk text-zinc-700">{s.promoLine}</p>
       <p className="mt-1 text-sm leading-cjk text-zinc-600">{s.contactLine}</p>
     </div>
   );

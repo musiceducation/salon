@@ -43,7 +43,7 @@ export function ShopImageSwipe({
     const image = (
       <Image
         src={publicAssetPath(slide.src)}
-        alt={slide.label ? `${title} — ${slide.label}` : title}
+        alt={slide.label ? `${title}, ${slide.label}` : title}
         width={480}
         height={640}
         sizes={sizes}
@@ -155,7 +155,7 @@ export function ShopImageSwipe({
           <div key={slide.src} className="h-full min-w-full shrink-0 snap-center">
             <Image
               src={publicAssetPath(slide.src)}
-              alt={`${title} — ${slide.label}`}
+              alt={`${title}, ${slide.label}`}
               width={480}
               height={640}
               sizes={sizes}

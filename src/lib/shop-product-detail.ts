@@ -52,7 +52,7 @@ const PRODUCT_DETAILS: Record<string, { zh: ProductDetailContent; en: ProductDet
       story: [
         "Skip the loud slogan. What remains is a restraint you can wear out the door. Under the matte-black oversized shape, a very fine wordmark and a mist ridge sit on the left chest. On the back, oil-paint strokes weave through the white words “Your word is a lamp for my feet,” keeping a little quiet light between steps.",
         "Cut from about 300gsm matte-black heavyweight cotton, with a slightly dropped shoulder and an oversized fit. On its own it holds its shape without clinging, and after washing it still falls clean.",
-        "High-resolution direct-to-garment lets the oil-paint grain and the very fine type settle into the cloth. No heavy rubber hand — a quiet, misted look, soft-fading into the black fabric.",
+        "High-resolution direct-to-garment lets the oil-paint grain and the very fine type settle into the cloth. No heavy rubber hand, just a quiet, misted look that soft-fades into the black fabric.",
         "Sizes S–2XL, in a relaxed cut. MOP 298, with an in-store member price of MOP 268. Try it on in store, or message on Instagram or WeChat to hold a size.",
       ],
       benefits: [
@@ -61,7 +61,7 @@ const PRODUCT_DETAILS: Record<string, { zh: ProductDetailContent; en: ProductDet
         "Direct-to-garment that settles into the cloth, a soft mist rather than a rubber print",
       ],
       howToUse: [
-        "Relaxed fit, sizes S–2XL — try it on in store",
+        "Relaxed fit, sizes S–2XL. Try it on in store.",
         "Wash inside out in cold water; skip high heat so the print stays",
         "To hold a size, visit the store or message on Instagram or WeChat",
       ],
@@ -98,7 +98,7 @@ const PRODUCT_DETAILS: Record<string, { zh: ProductDetailContent; en: ProductDet
       ],
       howToUse: [
         "After bleach/colour: spray on, wait 5–10 minutes, rinse, then style",
-        "Before steam/oil treatment: spray on, wait 5–10 minutes; no rinse — apply treatment and heat",
+        "Before steam/oil treatment: spray on, wait 5–10 minutes; no rinse, then apply treatment and heat",
         "Perming damaged hair: add a little to perm solution No. 1 for protection and elasticity",
         "During bleaching: spray on to strengthen resistance and reduce mushiness or breakage",
       ],

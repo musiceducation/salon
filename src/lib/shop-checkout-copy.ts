@@ -3,7 +3,6 @@ import type { Messages } from "@/lib/i18n";
 /** Strings needed by `ShopCheckout` only — pass from the server to avoid bundling full locale JSON on the client. */
 export type ShopCheckoutCopy = Pick<
   Messages,
-  | "shopShowing"
   | "shopProductCount"
   | "shopSortByLabel"
   | "shopViewGridLarge"
@@ -90,7 +89,6 @@ export type ShopCheckoutCopy = Pick<
 
 export function pickShopCheckoutCopy(t: Messages): ShopCheckoutCopy {
   return {
-    shopShowing: t.shopShowing,
     shopProductCount: t.shopProductCount,
     shopSortByLabel: t.shopSortByLabel,
     shopViewGridLarge: t.shopViewGridLarge,
